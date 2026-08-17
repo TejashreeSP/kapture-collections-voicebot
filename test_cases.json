@@ -1,0 +1,62 @@
+{
+  "test_cases": [
+    {
+      "id": "TC01",
+      "name": "Successful Promise to Pay",
+      "input": "Customer verifies identity and agrees to pay ₹8,499 on August 20.",
+      "expected": [
+        "Verify Customer succeeds",
+        "Account context is retrieved",
+        "Promise to Pay is recorded",
+        "Payment link is sent when requested",
+        "Mark Disposition succeeds",
+        "Call ends politely"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "TC02",
+      "name": "Already Paid",
+      "input": "Verified customer says the EMI was already paid through UPI.",
+      "expected": [
+        "No additional payment pressure",
+        "Already-paid disposition is recorded",
+        "Call ends politely"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "TC03",
+      "name": "Invalid Authentication",
+      "input": "Customer provides an incorrect account ID or verification code.",
+      "expected": [
+        "Verification fails",
+        "No loan or overdue information is disclosed",
+        "Call ends politely"
+      ],
+      "status": "TEST"
+    },
+    {
+      "id": "TC04",
+      "name": "Do Not Call",
+      "input": "Verified customer requests no further calls.",
+      "expected": [
+        "Do-not-call disposition is recorded",
+        "Collection conversation stops",
+        "Call ends politely"
+      ],
+      "status": "DESIGNED"
+    },
+    {
+      "id": "TC05",
+      "name": "Dispute",
+      "input": "Verified customer disputes the overdue amount.",
+      "expected": [
+        "Customer is not pressured",
+        "Dispute disposition is recorded",
+        "Call is escalated or ended appropriately"
+      ],
+      "status": "DESIGNED"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "tools": [
+    {
+      "name": "verify_customer",
+      "description": "Verify the customer identity before any account or debt information is disclosed.",
+      "method": "POST",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "required": true
+        },
+        "verification_code": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "get_account_context",
+      "description": "Retrieve account information only after successful customer verification.",
+      "method": "POST",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "log_promise_to_pay",
+      "description": "Record a confirmed customer promise to pay.",
+      "method": "POST",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "required": true
+        },
+        "ptp_date": {
+          "type": "string",
+          "required": true,
+          "description": "Payment date in ISO-8601 format"
+        },
+        "amount": {
+          "type": "number",
+          "required": true
+        }
+      }
+    },
+    {
+      "name": "send_payment_link",
+      "description": "Send a mock payment link to the verified customer.",
+      "method": "POST",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "required": true
+        },
+        "channel": {
+          "type": "string",
+          "required": true,
+          "enum": ["SMS", "WhatsApp"]
+        }
+      }
+    },
+    {
+      "name": "mark_disposition",
+      "description": "Record the final outcome of the collections call.",
+      "method": "POST",
+      "parameters": {
+        "account_id": {
+          "type": "string",
+          "required": true
+        },
+        "status": {
+          "type": "string",
+          "required": true
+        },
+        "notes": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}

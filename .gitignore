@@ -1,0 +1,10 @@
+mock-server/venv/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+ngrok.exe
+cloudflared.exe
